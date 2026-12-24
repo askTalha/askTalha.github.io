@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohd Talha Jamal · AI, Data &amp; IT</title>
+<meta name="description" content="AI expert and IT professional in Lucknow: data analysis, AI-made content, IT support and the TJ Tech Tips videos.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div id="glow" aria-hidden="true"></div>
+
+<header>
+  <a class="mark" href="#top">TJ<span>.</span></a>
+  <nav>
+    <a href="#work">Work</a><a href="#films">Films</a><a href="#career">Career</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="intro">
+      <p class="eyebrow">Lucknow, India · AI, data &amp; IT</p>
+      <h1><span>I fix the tech.</span><span><em>Then I show</em></span><span><em>how it works.</em></span></h1>
+      <p class="lede">I'm Mohd Talha Jamal, an AI expert working on data analysis and AI-made content, an IT Executive, and the creator of TJ Tech Tips.</p>
+      <div class="actions">
+        <a class="btn gold" href="#work">See the work</a>
+        <a class="btn" data-link="linkedin">LinkedIn</a>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-label="Video previews"><div class="ring" id="ring"></div></div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div><span>Windows · macOS · Linux · Android · iOS · Motion graphics · 3D explainers · User training · Hardware · Software · </span><span>Windows · macOS · Linux · Android · iOS · Motion graphics · 3D explainers · User training · Hardware · Software · </span></div></div>
+
+  <section id="work" class="block">
+    <p class="eyebrow">Selected work</p>
+    <h2>Short films, <em>one idea each.</em></h2>
+    <p class="sub">Each has its own visual world. Made with AI tools and code-based animation; the narration voice is computer-generated. Hover to play, click to watch.</p>
+    <div class="rail" id="shorts"></div>
+  </section>
+
+  <section id="films" class="block">
+    <p class="eyebrow">Long form</p>
+    <h2>Explainers <em>in three dimensions.</em></h2>
+    <div class="films" id="filmList"></div>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">What I do</p>
+    <h2>AI, IT and video, <em>one habit:</em> make it clear.</h2>
+    <div class="cards">
+      <article class="card tilt"><b>01</b><h3>AI &amp; data analysis</h3><p>Working with AI tools to analyse data and turn it into answers people can use.</p></article>
+      <article class="card tilt"><b>02</b><h3>AI content</h3><p>Making videos and other content with AI, from the first idea to the published post.</p></article>
+      <article class="card tilt"><b>03</b><h3>IT support</h3><p>First and second line help for hardware, software and connectivity, including everyday Wi-Fi and printer problems.</p></article>
+      <article class="card tilt"><b>04</b><h3>Systems &amp; setup</h3><p>Installing and deploying computers, operating systems and software, with maintenance and records that keep them healthy.</p></article>
+      <article class="card tilt"><b>05</b><h3>Training</h3><p>Hands-on sessions that get staff comfortable with Microsoft Office and workplace tools.</p></article>
+      <article class="card tilt"><b>06</b><h3>Video &amp; motion</h3><p>Directing tech explainers from topic to published video, using AI and code-based animation.</p></article>
+    </div>
+  </section>
+
+  <section id="career" class="block">
+    <p class="eyebrow">Career</p>
+    <h2>Where I've <em>done it.</em></h2>
+    <ol class="line">
+      <li><time>2021 — now</time><h3>IT Executive</h3><p>North India Operations · Lucknow. IT equipment and peripherals, user support and staff training.</p></li>
+      <li><time>2019 — 2020</time><h3>Assistant IT Manager</h3><p>Taj International College · Ipoh, Malaysia. Deployment, maintenance schedules, training, and marketing posters.</p></li>
+      <li><time>Study</time><h3>BBA &amp; Diploma in IT</h3><p>Bharathiar University · Taj International College. Also ADCA, CCC and Front-End Web Development.</p></li>
+    </ol>
+  </section>
+
+  <section class="block" id="pagesBlock" hidden>
+    <p class="eyebrow">Animation for others</p>
+    <h2>Pages I've <em>made videos for.</em></h2>
+    <div class="cards" id="pages"></div>
+  </section>
+
+  <section id="contact" class="block end">
+    <p class="eyebrow">Contact</p>
+    <h2>Need something <em>fixed</em> or explained?</h2>
+    <form id="form" hidden>
+      <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>Your email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label class="wide">Phone (optional)<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+      <label class="wide">Message<textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note wide">Your details are only used to reply to you.</p>
+      <button class="btn gold wide" type="submit">Send message</button>
+      <p class="status wide" id="status" role="status"></p>
+    </form>
+    <div class="actions">
+      <a class="btn gold" data-link="linkedin">Message me on LinkedIn</a>
+      <a class="btn" data-link="youtube">YouTube</a>
+      <a class="btn" data-link="instagram">Instagram</a>
+      <a class="btn" id="mail" hidden>Email me</a>
+    </div>
+  </section>
+</main>
+<footer>© <span id="year"></span> Mohd Talha Jamal</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
