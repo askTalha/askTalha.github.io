@@ -8,7 +8,7 @@
 <meta name="description" content="AI expert and IT professional in Lucknow: data analysis, AI-made content, IT support and the TJ Tech Tips videos.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=17">
 <script src="theme.js"></script>
 </head>
 <body>
@@ -86,6 +86,7 @@
     <h2>Flip <em>Ten.</em></h2>
     <p class="sub">Pick a column to drop the next number. Numbers touching in a row or column that add up to exactly 10 disappear. Stuck? Flip your number into its partner (3 becomes 7). You start with 3 flips and earn one for every third ten.</p>
     <button class="btn gold" id="start" type="button">Play</button>
+    <a class="btn" id="popout" href="https://asktalha.github.io/flip-ten/" target="_blank">Open in a new window &#8599;</a>
     <div id="game" hidden></div>
   </section>
 
@@ -114,6 +115,12 @@
 <script src="data.js?v=4"></script>
 <script src="app.js?v=4"></script>
 <script>
+// the game in its own small window; the one on this page pauses meanwhile
+document.getElementById("popout").onclick = (e) => {
+  const pause = document.getElementById("pause");
+  if (pause && pause.textContent === "Pause") pause.click();
+  if (window.open(e.currentTarget.href, "flipten", "width=440,height=860")) e.preventDefault();
+};
 // the game is only downloaded if someone presses Play
 document.getElementById("start").onclick = (e) => {
   e.target.hidden = true;

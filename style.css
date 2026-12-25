@@ -168,8 +168,8 @@ footer{border-top:1px solid var(--line);padding:28px 6vw;color:var(--dim);font-s
 :root[data-theme=light] #films .frame{border-color:#fff;box-shadow:8px 8px 0 #ffd83d}
 :root[data-theme=light] .card{background:#fff;border:2px solid #111;border-radius:14px}
 :root[data-theme=light] .card b{font:700 15px Manrope,system-ui,sans-serif;color:#c2410c}
-:root[data-theme=light] .card:first-child{background:#111;--dim:#d6d6d6;color:#fff}
-:root[data-theme=light] .card:first-child b{color:#ffd83d}
+:root[data-theme=light] .card:first-child{background:#ffedab;--dim:#3d3d3d;color:#111}
+:root[data-theme=light] .card:first-child b{color:#9a3412}
 @media(min-width:901px){:root[data-theme=light] .cards>.card:first-child{grid-column:span 2}:root[data-theme=light] .cards>.card:last-child{grid-column:1/-1}}
 :root[data-theme=light] .line time{color:#c2410c;font-weight:700}
 :root[data-theme=light] form{background:#fff;border:2px solid #111;box-shadow:8px 8px 0 #ffd83d}
@@ -194,3 +194,50 @@ footer{border-top:1px solid var(--line);padding:28px 6vw;color:var(--dim);font-s
 #flip{display:block;width:100%;margin:0 0 10px;padding:12px;border:2px solid var(--gold);border-radius:99px;background:none;color:var(--ink);font:700 16px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 #flip:disabled{opacity:.45;cursor:default}
 :root[data-theme=light] #flip{background:#ffd83d;border-color:#111;color:#111}
+
+/* wide and landscape screens: board in the middle, score and buttons left, leaderboard right.
+   Upright (portrait) screens keep the single column. */
+@media (orientation:landscape) and (min-width:640px),(min-width:760px) and (pointer:fine){
+  #game{--w:clamp(170px,calc((100svh - 190px) * 5 / 7),360px);display:grid;grid-template-columns:minmax(140px,230px) var(--w) minmax(140px,230px);grid-template-rows:auto auto auto auto 1fr;justify-content:center;align-items:start;column-gap:24px;max-width:none;margin-left:auto;margin-right:auto}
+  #game>*{grid-column:2}
+  #game>.modes,#game>.hud,#game>#flip,#game>.controls{grid-column:1}
+  #game>.modes{grid-row:1}
+  #game>.hud{grid-row:2;flex-direction:column;align-items:stretch;gap:8px}
+  #game>.hud span{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:14px}
+  #game>#flip{grid-row:3}
+  #game>.controls{grid-row:4;align-self:start}
+  #game>#board{grid-row:1/span 5}
+  #game>.lbh{grid-column:3;grid-row:1;margin:0 0 8px}
+  #game>.lb{grid-column:3;grid-row:2/span 4}
+}
+@media (orientation:landscape) and (min-width:640px){
+  #play{text-align:center}
+  #play h2,#play .sub{margin-left:auto;margin-right:auto}
+}
+@media (orientation:landscape) and (max-height:600px){#play{padding-top:76px}}
+#popout{margin:0 0 0 10px}
+/* sideways phones: everything on one screen, arrows on the right */
+@media (orientation:landscape) and (min-width:640px) and (max-height:600px){
+  #game{--w:clamp(160px,calc((100svh - 100px) * 5 / 7),300px);grid-template-rows:auto auto auto auto 1fr;column-gap:18px}
+  #game>.modes{margin:0 0 8px}
+  #game>.modes button{padding:8px}
+  #game>.hud{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;font-size:12px}
+  #game>.hud span{padding:3px 10px;min-height:36px}
+  #game>.hud b.tile{width:28px;font-size:16px}
+  #game>#flip{padding:8px;margin-bottom:8px}
+  #game>.controls{margin:0}
+  #game>.controls button{margin:0;padding:9px 18px}
+  #game>#board{gap:4px;padding:6px}
+  #board button{gap:4px}
+  #game #board .tile{font-size:17px}
+  #game>.pad{grid-column:3;grid-row:1;margin:0 0 6px}
+  #game>.status{grid-column:3;grid-row:2;margin:0 0 6px;font-size:12px}
+  #game>.save{grid-column:3;grid-row:3}
+  #game>.lbh{grid-row:4;margin:4px 0}
+  #game>.lb{grid-row:5/span 2}
+  #game>.lb li{padding:4px 0;font-size:13px}
+}
+@media (min-width:480px){
+  #play{text-align:center}
+  #play h2,#play .sub,#game{margin-left:auto;margin-right:auto}
+}
