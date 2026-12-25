@@ -83,7 +83,7 @@ button:disabled{opacity:.5}
 #game .n1{--h:45}#game .n2{--h:15}#game .n3{--h:340}#game .n4{--h:285}#game .n5{--h:230}#game .n6{--h:195}#game .n7{--h:160}#game .n8{--h:110}#game .n9{--h:70}
 #game .gone{animation:pop .32s forwards}
 @keyframes pop{40%{transform:scale(1.15);filter:brightness(1.4)}to{transform:scale(.2);opacity:0}}
-#again{margin-top:6px;background:none;color:var(--ink);font-family:inherit;cursor:pointer}
+#again,#pause{margin-top:6px;background:none;color:var(--ink);font-family:inherit;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:28px 6vw;color:var(--dim);font-size:13px}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.1,1)}
 .reveal.in{opacity:1;transform:none}
@@ -150,7 +150,7 @@ footer{border-top:1px solid var(--line);padding:28px 6vw;color:var(--dim);font-s
 :root[data-theme=light] h1 em,:root[data-theme=light] h2 em{font-style:normal;color:#111;animation:none;background:linear-gradient(transparent 60%,#ffd83d 60%,#ffd83d 92%,transparent 92%);-webkit-background-clip:border-box;background-clip:border-box;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 :root[data-theme=light] #board{background:#111;border:0;box-shadow:8px 8px 0 #ffd83d}
 :root[data-theme=light] #board i:not(.tile){background:#262626}
-:root[data-theme=light] .modes button,:root[data-theme=light] .pad button,:root[data-theme=light] #again{background:#fff;border:2px solid #111}
+:root[data-theme=light] .modes button,:root[data-theme=light] .pad button,:root[data-theme=light] #again,:root[data-theme=light] #pause{background:#fff;border:2px solid #111}
 :root[data-theme=light] .modes button[aria-pressed=true],:root[data-theme=light] .save button{background:#111;color:#fff}
 :root[data-theme=light] .lb,:root[data-theme=light] .save input{background:#fff;border:2px solid #111}
 :root[data-theme=light] .lbh,:root[data-theme=light] .lb b{color:#c2410c}
@@ -189,3 +189,4 @@ footer{border-top:1px solid var(--line);padding:28px 6vw;color:var(--dim);font-s
 :root[data-theme=light] #pages>.card:first-child{grid-column:auto;background:#fff;--dim:#3d3d3d;color:#111}
 :root[data-theme=light] #pages>.card:first-child b{color:#c2410c}
 :root[data-theme=light] #pages>.card:last-child{grid-column:auto}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
