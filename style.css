@@ -190,3 +190,7 @@ footer{border-top:1px solid var(--line);padding:28px 6vw;color:var(--dim);font-s
 :root[data-theme=light] #pages>.card:first-child b{color:#c2410c}
 :root[data-theme=light] #pages>.card:last-child{grid-column:auto}
 .controls{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+/* flip button */
+#flip{display:block;width:100%;margin:0 0 10px;padding:12px;border:2px solid var(--gold);border-radius:99px;background:none;color:var(--ink);font:700 16px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#flip:disabled{opacity:.45;cursor:default}
+:root[data-theme=light] #flip{background:#ffd83d;border-color:#111;color:#111}

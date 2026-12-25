@@ -1,4 +1,5 @@
-// Stack Ten: touching numbers in a line that add up to 10 clear.
+// Copyright (c) 2026 Mohd Talha Jamal. All rights reserved.
+// Flip Ten: touching numbers in a line that add up to 10 clear.
 // Two modes: Pick (choose a column) and Falling (steer the number as it drops).
 (() => {
   const COLS = 5, ROWS = 7, BAG = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 7, 8, 9];
@@ -7,15 +8,16 @@
   const box = document.getElementById("game");
   box.hidden = false;
   box.innerHTML = `<div class="modes"><button type="button" id="pickMode">Pick</button><button type="button" id="fallMode">Falling</button></div>
-    <div class="hud"><span>Score <b id="score">0</b></span><span>Next <b id="next" class="tile"></b></span><span>Best <b id="best"></b></span></div>
+    <div class="hud"><span>Score <b id="score">0</b></span><span>Next <b id="next" class="tile"></b></span><span>Flips <b id="flips"></b></span><span>Best <b id="best"></b></span></div>
+    <button type="button" id="flip"></button>
     <div id="board"></div>
     <div class="pad" id="pad" hidden><button type="button" id="left" aria-label="Move left">◀</button><button type="button" id="down" aria-label="Drop">▼</button><button type="button" id="right" aria-label="Move right">▶</button></div>
     <p class="status" id="msg" role="status"></p><div class="save" id="save" hidden><input id="who" maxlength="12" placeholder="Your name" aria-label="Your name"><button type="button" id="keep">Save score</button></div>
     <div class="controls"><button class="btn" id="pause" type="button">Pause</button><button class="btn" id="again" type="button">Restart</button></div>
     <h4 class="lbh" id="lbTitle"></h4><ol class="lb" id="lb"></ol>`;
   const $ = (id) => document.getElementById(id);
-  let mode = "pick", cols, next, score, shown, busy, over, paused, said, piece, game = 0, timer;
-  const bestKey = () => (mode === "pick" ? "stackTen" : "stackTenFall");
+  let mode = "pick", cols, next, score, shown, busy, over, flips, flipped, tens, paused, said, piece, game = 0, timer;
+  const bestKey = () => (mode === "pick" ? "flipTen" : "flipTenFall");
   const best = () => { try { return +localStorage.getItem(bestKey()) || 0; } catch { return 0; } };
   const pick = () => BAG[Math.floor(Math.random() * BAG.length)];
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -31,6 +33,20 @@
     return b;
   });
 
+  const current = () => (mode === "pick" ? next : piece?.v);
+  // turn it into its partner: 3 becomes 7. Flipping back returns the flip.
+  const flip = () => {
+    const v = current();
+    if (busy || over || paused || !v || v === 5 || (!flips && !flipped)) return;
+    flips += flipped ? 1 : -1;
+    flipped = !flipped;
+    if (mode === "pick") next = 10 - v;
+    else piece.v = 10 - v;
+    paint();
+    const tile = mode === "pick" ? $("next") : buttons[piece.c].children[ROWS - 1 - piece.r];
+    tile.animate([{ transform: "rotateY(90deg)" }, { transform: "rotateY(0)" }], 220);
+  };
+
   const paint = (gone = new Set()) => {
     buttons.forEach((b, c) => {
       [...b.children].forEach((cell, i) => {
@@ -44,10 +60,14 @@
     $("best").textContent = best();
     $("next").textContent = next;
     $("next").className = `tile n${next}`;
+    $("flips").textContent = flips;
+    const v = current();
+    $("flip").textContent = flipped ? `Undo flip: ${v} → ${10 - v}` : v && v !== 5 ? `Flip ${v} → ${10 - v}` : v === 5 ? "5 flips to 5" : "Flip";
+    $("flip").disabled = over || paused || !v || v === 5 || (!flips && !flipped);
   };
 
   // leaderboard: top five for the current mode
-  const saved = (m) => { try { return JSON.parse(localStorage.getItem("stackTenTop_" + m)) || []; } catch { return []; } };
+  const saved = (m) => { try { return JSON.parse(localStorage.getItem("flipTenTop_" + m)) || []; } catch { return []; } };
   const showBoard = async () => {
     const m = mode;
     let list = saved(m), shared = false;
@@ -73,7 +93,7 @@
     const entry = { name: $("who").value.trim() || "Player", score };
     $("save").hidden = true;
     const top = [...saved(mode), entry].sort((a, b) => b.score - a.score).slice(0, 5);
-    try { localStorage.setItem("stackTenTop_" + mode, JSON.stringify(top)); } catch {}
+    try { localStorage.setItem("flipTenTop_" + mode, JSON.stringify(top)); } catch {}
     if (BOARD_URL) {
       try { await fetch(BOARD_URL, { method: "POST", body: new URLSearchParams({ ...entry, mode }) }); } catch {}
     }
@@ -175,6 +195,9 @@
       score += gone.size * 10 * chain;
       paint(gone);
       stardust(gone);
+      const before = tens;
+      tens += gone.runs.length;
+      if (Math.floor(tens / 3) > Math.floor(before / 3)) flips = Math.min(5, flips + 1);
       $("msg").textContent = chain > 1 ? `Chain x${chain}!` : "Ten!";
       await wait(320);
       if (mine !== game) return;
@@ -197,6 +220,7 @@
     if (busy || over || paused || cols[c].length >= ROWS) return;
     const value = next;
     next = pick();
+    flipped = false;
     land(c, value);
   }
 
@@ -214,6 +238,7 @@
     const open = openCols();
     if (!open.length) return;
     const quiet = quietCols(next);
+    flipped = false;
     piece = { c: any(quiet.length ? quiet : open), r: ROWS - 1, v: next };
     // the following number must also have a quiet place, so an untouched game can't play itself
     cols[piece.c].push(piece.v);
@@ -256,6 +281,7 @@
     $("msg").textContent = on ? "Paused. Press Resume to carry on." : said;
     $("pause").textContent = on ? "Resume" : "Pause";
     $("board").style.opacity = on ? 0.35 : "";
+    if (cols) paint(); // nothing to draw before the first game
   };
 
   const reset = () => {
@@ -265,6 +291,9 @@
     cols = Array.from({ length: COLS }, () => []);
     next = pick();
     score = shown = 0;
+    flips = 3;
+    flipped = false;
+    tens = 0;
     piece = null;
     busy = over = false;
     $("pad").hidden = mode !== "fall";
@@ -287,10 +316,12 @@
   $("down").onclick = () => slam();
   $("again").onclick = reset;
   $("pause").onclick = () => pause(!paused);
+  $("flip").onclick = flip;
   $("keep").onclick = keep;
   addEventListener("keydown", (e) => {
     if (e.target.matches("input,textarea") || e.ctrlKey || e.metaKey || e.altKey || !visible) return;
     if (e.key === "p" || e.key === "P") return pause(!paused);
+    if (e.key === "f" || e.key === "F") return flip();
     const arrows = { ArrowLeft: "left", ArrowRight: "right", ArrowDown: "down" };
     if (mode === "fall" && arrows[e.key]) {
       e.preventDefault();
