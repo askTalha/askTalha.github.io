@@ -32,5 +32,12 @@ window.SITE = {
 
   // Other pages you have made animation for. Fill in to show the section:
   // { name: "Page name", about: "What you made for them", url: "https://..." }
-  pages: [],
+  pages: [
+    { tag: "Public services", name: "Nagrik Marg", about: "Short 3D videos in Hindi that explain government services step by step. Independent, not a government website.", links: [
+      ["YouTube", "https://www.youtube.com/@NagrikMarg"], ["Facebook", "https://www.facebook.com/profile.php?id=1407963279078037"], ["Instagram", "https://www.instagram.com/nagrikmarg/"]] },
+    { tag: "Animated series", name: "After the Seal", about: "A survival-horror story told in animation: trapped underground, one day at a time.", links: [
+      ["YouTube", "https://www.youtube.com/@AfterTheSeal"], ["Facebook", "https://www.facebook.com/aftertheseal/"], ["Instagram", "https://www.instagram.com/aftertheseal/"]] },
+    { tag: "Storytelling", name: "Sabr Days", about: "Calm, serialised Islamic storytelling about patience, one day at a time.", links: [
+      ["YouTube", "https://www.youtube.com/@SabrDays"], ["Facebook", "https://www.facebook.com/sabrdays"], ["Instagram", "https://www.instagram.com/sabrdays/"]] },
+  ],
 };

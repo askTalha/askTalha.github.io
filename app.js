@@ -48,11 +48,9 @@ const tile = (cls) => ([file, id, title, tag]) => {
 };
 $("#shorts").append(...S.shorts.map(tile("shot")));
 $("#filmList").append(...S.films.map(tile("film")));
-if (S.pages.length) {
-  $("#pagesBlock").hidden = false;
-  $("#pages").append(...S.pages.map((p) =>
-    el("a", { className: "card tilt", href: p.url, target: "_blank", rel: "noopener" }, el("h3", { textContent: p.name }), el("p", { textContent: p.about }))));
-}
+$("#pages").append(...S.pages.map((p) =>
+  el("article", { className: "card project" }, el("b", { textContent: p.tag }), el("h3", { textContent: p.name }), el("p", { textContent: p.about }),
+    el("div", { className: "links" }, ...p.links.map(([text, href]) => el("a", { textContent: text, href, target: "_blank", rel: "noopener" }))))));
 
 // 3D ring of videos in the hero; drag to spin
 const ring = $("#ring"), stage = $("#stage");
