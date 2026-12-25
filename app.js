@@ -52,38 +52,88 @@ $("#pages").append(...S.pages.map((p) =>
   el("article", { className: "card project" }, el("b", { textContent: p.tag }), el("h3", { textContent: p.name }), el("p", { textContent: p.about }),
     el("div", { className: "links" }, ...p.links.map(([text, href]) => el("a", { textContent: text, href, target: "_blank", rel: "noopener" }))))));
 
-// 3D ring of videos in the hero; drag to spin
+// video showcase in the hero: one in front, the rest fanned out behind it; drag, tap or use the arrows
 const ring = $("#ring"), stage = $("#stage");
 const picks = S.shorts.slice(0, 7);
-const step = 360 / picks.length;
-const faces = picks.map(([file, id, title]) => {
+const count = picks.length, HOLD = 4200;
+const faces = picks.map(([file, id, title, tag], i) => {
   const v = clip(file);
-  const a = watch(id, { title, draggable: false }, v);
+  const a = watch(id, { title, draggable: false, ariaLabel: `${title} (watch on YouTube)` }, v);
   ring.append(a);
-  return [a, v];
+  return { a, v, title, tag };
 });
-const place = () => {
-  const r = Math.round((ring.offsetWidth / 2 + 14) / Math.tan(Math.PI / picks.length));
-  faces.forEach(([a], i) => (a.style.transform = `rotateY(${i * step}deg) translateZ(${r}px)`));
-  ring.dataset.r = r;
+const wrap = (d) => ((((d + count / 2) % count) + count) % count) - count / 2;
+let pos = 0, target = 0, drag = null, moved = 0, flick = 0, front = -1, held = false, waited = 0, last = 0, visible = true;
+
+const arrow = (label, text, by) => el("button", { type: "button", className: "deck-arrow", ariaLabel: label, textContent: text, onclick: () => go(target + by) });
+const chip = el("span"), name = el("strong"), bar = el("i");
+stage.append(el("div", { className: "deck-bar" }, arrow("Previous video", "\u2190", -1),
+  el("div", { className: "deck-caption" }, chip, name, el("div", { className: "deck-progress" }, bar)),
+  arrow("Next video", "\u2192", 1)));
+const go = (to) => { target = Math.round(to); waited = 0; };
+const playFront = () => faces.forEach(({ v }, i) => (i === front && visible && !still ? v.play().catch(() => {}) : v.pause()));
+
+const lay = () => {
+  const w = ring.offsetWidth;
+  faces.forEach(({ a }, i) => {
+    const d = wrap(i - pos), far = Math.abs(d), side = Math.sign(d);
+    // the first neighbour steps well aside, the ones behind stack more closely
+    const x = side * (Math.min(far, 1) * w * 0.66 + Math.max(far - 1, 0) * w * 0.36);
+    a.style.transform = `translate3d(${x}px,0,${-Math.min(far, 3) * 130}px) rotateY(${-side * Math.min(far, 1) * 34}deg)`;
+    a.style.opacity = far > 2.6 ? Math.max(0, 3.2 - far) / 0.6 : 1;
+    a.style.zIndex = 100 - Math.round(far * 10);
+    a.style.setProperty("--shade", Math.min(far * 0.3, 0.7));
+  });
+  const now = ((Math.round(pos) % count) + count) % count;
+  if (now === front) return;
+  front = now;
+  chip.textContent = faces[now].tag;
+  name.textContent = faces[now].title;
+  faces.forEach(({ a }, i) => { a.classList.toggle("front", i === now); a.tabIndex = i === now ? 0 : -1; });
+  playFront();
 };
-let angle = 0, speed = 0.12, drag = null, moved = 0;
-stage.addEventListener("pointerdown", (e) => { drag = e.clientX; moved = 0; });
-addEventListener("pointerup", () => (drag = null));
+
+ring.addEventListener("pointerdown", (e) => { drag = e.clientX; moved = 0; flick = 0; });
 addEventListener("pointermove", (e) => {
   if (drag === null) return;
   const d = e.clientX - drag;
-  moved += Math.abs(d);
   drag = e.clientX;
-  angle += d * 0.3;
-  speed = d * 0.05 || speed;
+  moved += Math.abs(d);
+  flick = d;
+  pos -= d / (ring.offsetWidth * 0.75);
+  target = pos;
 });
-stage.addEventListener("click", (e) => moved > 8 && e.preventDefault(), true);
-let visible = true;
-new IntersectionObserver(([x]) => {
-  visible = x.isIntersecting;
-  faces.forEach(([, v]) => (visible && !still ? v.play().catch(() => {}) : v.pause()));
-}).observe(stage);
+const release = () => {
+  if (drag === null) return;
+  drag = null;
+  if (moved > 8) go(pos - Math.max(-1, Math.min(1, flick / 14)));
+};
+addEventListener("pointerup", release);
+addEventListener("pointercancel", release);
+// a tap on a video at the side brings it forward; a tap on the front one opens YouTube
+ring.addEventListener("click", (e) => {
+  const i = faces.findIndex((f) => f.a === e.target.closest("a"));
+  if (moved > 8 || (i >= 0 && i !== front)) e.preventDefault();
+  if (moved <= 8 && i >= 0 && i !== front) go(pos + wrap(i - pos));
+});
+stage.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && (held = true));
+stage.addEventListener("pointerleave", () => (held = false));
+stage.addEventListener("focusin", (e) => e.target.matches(":focus-visible") && (held = true));
+stage.addEventListener("focusout", () => (held = false));
+new IntersectionObserver(([x]) => { visible = x.isIntersecting; playFront(); }).observe(stage);
+
+const move = (time) => {
+  const dt = Math.min(64, time - last || 16);
+  last = time;
+  if (!visible) return;
+  if (!still && drag === null && !held && !document.hidden) {
+    waited += dt;
+    if (waited >= HOLD) go(target + 1);
+  }
+  bar.style.transform = `scaleX(${still ? 0 : Math.min(1, waited / HOLD)})`;
+  if (drag === null) pos += (target - pos) * (still ? 1 : 1 - Math.exp(-dt / 140));
+  lay();
+};
 
 // pointer glow and card tilt
 addEventListener("pointermove", (e) => ($("#glow").style.transform = `translate(${e.clientX}px,${e.clientY}px)`));
@@ -137,18 +187,15 @@ if (gl) {
 const size = () => {
   sky.width = innerWidth * 0.7;
   sky.height = innerHeight * 0.7;
-  place();
+  lay();
   draw(0);
 };
 addEventListener("resize", size);
 size();
 
 const frame = (time) => {
-  if (!still) {
-    draw(time);
-    if (visible && drag === null) { angle += speed; speed += (0.12 - speed) * 0.02; }
-  }
-  ring.style.transform = `translateZ(${-ring.dataset.r}px) rotateX(-4deg) rotateY(${angle}deg)`;
+  if (!still) draw(time);
+  move(time);
   requestAnimationFrame(frame);
 };
 requestAnimationFrame(frame);
