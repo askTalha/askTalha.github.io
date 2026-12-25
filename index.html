@@ -8,7 +8,7 @@
 <meta name="description" content="AI expert and IT professional in Lucknow: data analysis, AI-made content, IT support and the TJ Tech Tips videos.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=20">
 <script src="theme.js"></script>
 </head>
 <body>
@@ -19,7 +19,7 @@
 <header>
   <a class="mark" href="#top">TJ<span>.</span></a>
   <nav>
-    <a href="#work">Work</a><a href="#films">Films</a><a href="#career">Career</a><a href="#contact">Contact</a><button id="theme" type="button"></button>
+    <a href="#case">Project</a><a href="#career">Career</a><a href="#work">Videos</a><a href="#contact">Contact</a><button id="theme" type="button"></button>
   </nav>
 </header>
 
@@ -28,9 +28,9 @@
     <div class="intro">
       <p class="eyebrow">Lucknow, India · AI, data &amp; IT</p>
       <h1><span>I fix the tech.</span><span><em>Then I show</em></span><span><em>how it works.</em></span></h1>
-      <p class="lede">I'm Mohd Talha Jamal, an AI expert working on data analysis and AI-made content, an IT Executive, and the creator of TJ Tech Tips.</p>
+      <p class="lede">I'm Mohd Talha Jamal, an IT Executive and AI expert. I use AI to analyse data and automate reporting, and I keep people's computers working.</p>
       <div class="actions">
-        <a class="btn gold" href="#work">See the work</a>
+        <a class="btn gold" href="#case">See the work</a>
         <a class="btn" data-link="linkedin">LinkedIn</a>
       </div>
     </div>
@@ -39,8 +39,45 @@
 
   <div class="ticker" aria-hidden="true"><div><span>Windows · macOS · Linux · Android · iOS · Motion graphics · 3D explainers · User training · Hardware · Software · </span><span>Windows · macOS · Linux · Android · iOS · Motion graphics · 3D explainers · User training · Hardware · Software · </span></div></div>
 
+  <section id="case" class="block">
+    <p class="eyebrow">Data project</p>
+    <h2>Hundreds of constituencies, <em>one page each.</em></h2>
+    <p class="sub">Data consolidation and report automation, built with AI assistance. No real figures or names are shown here.</p>
+    <ol class="line">
+      <li><time>The problem</time><h3>Figures were scattered</h3><p>Election results, booth summaries and voter-roll figures for several hundred assembly constituencies sat in separate spreadsheets and publications with different layouts, names and totals. Each briefing meant looking figures up by hand.</p></li>
+      <li><time>What I did</time><h3>One clean source</h3><p>Merged the files into one master workbook, added official results for six state and national elections, checked figures against official sources and listed disagreements instead of silently changing them.</p></li>
+      <li><time>The result</time><h3>A report on request</h3><p>A generator produces a large-print, one-page PDF for one seat or a whole district from one short request. Missing values show as NA, never zero, and records with personal names are reduced to counts.</p></li>
+      <li><time>Tools</time><h3>Python and Excel</h3><p>pandas, openpyxl, pdfplumber, HTML and CSS to PDF, Claude Code.</p></li>
+    </ol>
+    <button class="btn gold" id="demoStart" type="button">Try the demo with sample data</button>
+    <div id="demo" hidden></div>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">What I do</p>
+    <h2>AI, IT and video, <em>one habit:</em> make it clear.</h2>
+    <div class="cards">
+      <article class="card tilt"><b>01</b><h3>AI &amp; data analysis</h3><p>Working with AI tools to analyse data and turn it into answers people can use.</p></article>
+      <article class="card tilt"><b>02</b><h3>IT support</h3><p>First and second line help for hardware, software and connectivity, including everyday Wi-Fi and printer problems.</p></article>
+      <article class="card tilt"><b>03</b><h3>Systems &amp; setup</h3><p>Installing and deploying computers, operating systems and software, with maintenance and records that keep them healthy.</p></article>
+      <article class="card tilt"><b>04</b><h3>Training</h3><p>Hands-on sessions that get staff comfortable with Microsoft Office and workplace tools.</p></article>
+      <article class="card tilt"><b>05</b><h3>AI content</h3><p>Making videos and other content with AI, from the first idea to the published post.</p></article>
+      <article class="card tilt"><b>06</b><h3>Video &amp; motion</h3><p>Directing tech explainers from topic to published video, using AI and code-based animation.</p></article>
+    </div>
+  </section>
+
+  <section id="career" class="block">
+    <p class="eyebrow">Career</p>
+    <h2>Where I've <em>done it.</em></h2>
+    <ol class="line">
+      <li><time>2021 — now</time><h3>IT Executive</h3><p>Political organisation · Lucknow. IT equipment and peripherals, user support and staff training.</p></li>
+      <li><time>2019 — 2020</time><h3>Assistant IT Manager</h3><p>Taj International College · Ipoh, Malaysia. Deployment, maintenance schedules, training, and marketing posters.</p></li>
+      <li><time>Study</time><h3>BBA &amp; Diploma in IT</h3><p>Bharathiar University · Taj International College. Also ADCA, CCC and Front-End Web Development.</p></li>
+    </ol>
+  </section>
+
   <section id="work" class="block">
-    <p class="eyebrow">Selected work</p>
+    <p class="eyebrow">Hobby · TJ Tech Tips</p>
     <h2>Short films, <em>one idea each.</em></h2>
     <p class="sub">Each has its own visual world. Made with AI tools and code-based animation; the narration voice is computer-generated. Hover to play, click to watch.</p>
     <div class="rail" id="shorts"></div>
@@ -52,32 +89,9 @@
     <div class="films" id="filmList"></div>
   </section>
 
-  <section class="block">
-    <p class="eyebrow">What I do</p>
-    <h2>AI, IT and video, <em>one habit:</em> make it clear.</h2>
-    <div class="cards">
-      <article class="card tilt"><b>01</b><h3>AI &amp; data analysis</h3><p>Working with AI tools to analyse data and turn it into answers people can use.</p></article>
-      <article class="card tilt"><b>02</b><h3>AI content</h3><p>Making videos and other content with AI, from the first idea to the published post.</p></article>
-      <article class="card tilt"><b>03</b><h3>IT support</h3><p>First and second line help for hardware, software and connectivity, including everyday Wi-Fi and printer problems.</p></article>
-      <article class="card tilt"><b>04</b><h3>Systems &amp; setup</h3><p>Installing and deploying computers, operating systems and software, with maintenance and records that keep them healthy.</p></article>
-      <article class="card tilt"><b>05</b><h3>Training</h3><p>Hands-on sessions that get staff comfortable with Microsoft Office and workplace tools.</p></article>
-      <article class="card tilt"><b>06</b><h3>Video &amp; motion</h3><p>Directing tech explainers from topic to published video, using AI and code-based animation.</p></article>
-    </div>
-  </section>
-
-  <section id="career" class="block">
-    <p class="eyebrow">Career</p>
-    <h2>Where I've <em>done it.</em></h2>
-    <ol class="line">
-      <li><time>2021 — now</time><h3>IT Executive</h3><p>North India Operations · Lucknow. IT equipment and peripherals, user support and staff training.</p></li>
-      <li><time>2019 — 2020</time><h3>Assistant IT Manager</h3><p>Taj International College · Ipoh, Malaysia. Deployment, maintenance schedules, training, and marketing posters.</p></li>
-      <li><time>Study</time><h3>BBA &amp; Diploma in IT</h3><p>Bharathiar University · Taj International College. Also ADCA, CCC and Front-End Web Development.</p></li>
-    </ol>
-  </section>
-
   <section id="projects" class="block">
-    <p class="eyebrow">Beyond TJ Tech Tips</p>
-    <h2>Other projects <em>I make.</em></h2>
+    <p class="eyebrow">Hobbies and experiments</p>
+    <h2>Ideas I <em>explore.</em></h2>
     <div class="cards" id="pages"></div>
   </section>
 
@@ -112,9 +126,14 @@
   </section>
 </main>
 <footer>© <span id="year"></span> Mohd Talha Jamal</footer>
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script src="app.js?v=4"></script>
 <script>
+// the report demo is only downloaded if someone asks for it
+document.getElementById("demoStart").onclick = (e) => {
+  e.target.hidden = true;
+  document.body.append(Object.assign(document.createElement("script"), { src: "demo.js?v=1" }));
+};
 // the game in its own small window; the one on this page pauses meanwhile
 document.getElementById("popout").onclick = (e) => {
   const pause = document.getElementById("pause");

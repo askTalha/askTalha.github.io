@@ -241,3 +241,38 @@ footer{border-top:1px solid var(--line);padding:28px 6vw;color:var(--dim);font-s
   #play{text-align:center}
   #play h2,#play .sub,#game{margin-left:auto;margin-right:auto}
 }
+/* four projects: two by two on wide screens */
+#pages{grid-template-columns:repeat(auto-fit,minmax(max(230px,40%),1fr))}
+/* report demo */
+#demoStart{margin-top:30px}
+#demo{max-width:720px;margin-top:34px}
+.demo-note{color:var(--dim);font-size:14px}
+.demo-pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0;font-weight:700}
+.demo-pick select{padding:10px 16px;border:2px solid var(--gold);border-radius:99px;background:#fff;color:#111;font:700 15px Manrope,system-ui,sans-serif}
+.demo-step h4{margin:18px 0 8px}
+.demo-step ul{list-style:none;padding:0;color:var(--dim);font-size:14px}
+.demo-step li{padding:3px 0}
+.demo-step code{white-space:pre-wrap;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--ink)}
+.demo-step .warn::before{content:"! ";font-weight:700;color:#ea580c}
+.demo-step .ok::before{content:"\2713  ";color:#16a34a}
+#report,#printcopy{margin:22px 0 16px;padding:22px;border:2px solid #111;border-radius:14px;background:#fff;color:#111}
+.rep-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rep-head h3{margin:0;color:#111;font-size:28px}
+.rep-head span{padding:4px 10px;border-radius:99px;background:#ffd83d;font-size:12px;font-weight:700}
+.rep-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.rep-figs div{padding:10px 12px;border:1px solid #ddd;border-radius:10px;font-size:13px;color:#444}
+.rep-figs b{display:block;font-size:24px;color:#111}
+:is(#report,#printcopy) table{width:100%;border-collapse:collapse;font-size:15px}
+:is(#report,#printcopy) :is(th,td){padding:8px 6px;border-bottom:1px solid #ddd;text-align:right}
+:is(#report,#printcopy) th:first-child{text-align:left}
+:is(#report,#printcopy) .win{background:#ffedab;font-weight:700}
+:is(#report,#printcopy) p{margin:14px 0 0;font-size:13px;color:#444}
+#printcopy{display:none}
+@media print{
+  body.printing>*:not(#printcopy){display:none!important}
+  body.printing,:root[data-theme=light] body.printing{background:#fff}
+  body.printing::before,:root[data-theme=light] body.printing::before{display:none}
+  #printcopy{display:block;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* narrow phones: keep the menu clear of the logo */
+@media (max-width:420px){header nav{gap:9px;font-size:10px}}

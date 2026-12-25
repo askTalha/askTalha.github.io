@@ -39,5 +39,7 @@ window.SITE = {
       ["YouTube", "https://www.youtube.com/@AfterTheSeal"], ["Facebook", "https://www.facebook.com/aftertheseal/"], ["Instagram", "https://www.instagram.com/aftertheseal/"]] },
     { tag: "Storytelling", name: "Sabr Days", about: "Calm, serialised Islamic storytelling about patience, one day at a time.", links: [
       ["YouTube", "https://www.youtube.com/@SabrDays"], ["Facebook", "https://www.facebook.com/sabrdays"], ["Instagram", "https://www.instagram.com/sabrdays/"]] },
+    { tag: "Browser game", name: "Flip Ten", about: "A number puzzle I publish for phones and computers: make ten to clear the board, and flip a number into its partner when you are stuck. Built with AI tools in plain JavaScript.", links: [
+      ["Play", "https://asktalha.github.io/flip-ten/"], ["Code on GitHub", "https://github.com/askTalha/flip-ten"]] },
   ],
 };
