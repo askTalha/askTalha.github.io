@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohd Talha Jamal · AI, Data &amp; IT</title>
 <meta name="description" content="AI expert and IT professional in Lucknow: data analysis, AI-made content, IT support and the TJ Tech Tips videos.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -79,6 +80,14 @@
     <div class="cards" id="pages"></div>
   </section>
 
+  <section id="play" class="block">
+    <p class="eyebrow">Take a break</p>
+    <h2>Stack <em>Ten.</em></h2>
+    <p class="sub">Pick a column to drop the next number. Numbers touching in a row or column that add up to exactly 10 disappear. Don't let the board fill up.</p>
+    <button class="btn gold" id="start" type="button">Play</button>
+    <div id="game" hidden></div>
+  </section>
+
   <section id="contact" class="block end">
     <p class="eyebrow">Contact</p>
     <h2>Need something <em>fixed</em> or explained?</h2>
@@ -103,5 +112,12 @@
 <footer>© <span id="year"></span> Mohd Talha Jamal</footer>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script>
+// the game is only downloaded if someone presses Play
+document.getElementById("start").onclick = (e) => {
+  e.target.hidden = true;
+  document.body.append(Object.assign(document.createElement("script"), { src: "game.js?v=2" }));
+};
+</script>
 </body>
 </html>

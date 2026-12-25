@@ -1,4 +1,4 @@
-:root{--bg:#07070a;--ink:#f3eee4;--dim:#a49e93;--gold:#d8b36a;--line:rgba(243,238,228,.12);--serif:Fraunces,Georgia,serif}
+:root{color-scheme:dark;--bg:#07070a;--ink:#f3eee4;--dim:#a49e93;--gold:#d8b36a;--line:rgba(243,238,228,.12);--serif:Fraunces,Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
@@ -70,6 +70,20 @@ button.btn{font-family:inherit;cursor:pointer}
 button:disabled{opacity:.5}
 .note,.status{font-size:13px;color:var(--dim)}
 .status{min-height:1.5em;text-align:center}
+#start{margin-top:30px;cursor:pointer;font-family:inherit}
+#game{max-width:360px;margin-top:34px;text-align:center}
+.hud{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--dim);font-size:14px}
+.hud b{color:var(--ink);margin-left:6px}
+.hud b.tile{display:inline-grid;width:34px;color:#14100a}
+#board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px;border:1px solid var(--line);border-radius:18px;background:#101015}
+#board button{display:flex;flex-direction:column;min-width:0;gap:6px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+#board button:hover,#board button:focus-visible{outline:1px solid var(--gold);border-radius:10px}
+#board i{display:grid;width:100%;aspect-ratio:1;border-radius:9px;background:rgba(255,255,255,.05)}
+#game .tile{display:grid;place-items:center;aspect-ratio:1;border-radius:9px;font:700 22px Manrope,system-ui,sans-serif;font-style:normal;background:hsl(var(--h) 65% 72%);color:#14100a}
+#game .n1{--h:45}#game .n2{--h:15}#game .n3{--h:340}#game .n4{--h:285}#game .n5{--h:230}#game .n6{--h:195}#game .n7{--h:160}#game .n8{--h:110}#game .n9{--h:70}
+#game .gone{animation:pop .32s forwards}
+@keyframes pop{40%{transform:scale(1.15);filter:brightness(1.4)}to{transform:scale(.2);opacity:0}}
+#again{margin-top:6px;background:none;color:var(--ink);font-family:inherit;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:28px 6vw;color:var(--dim);font-size:13px}
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.1,1)}
 .reveal.in{opacity:1;transform:none}
@@ -84,8 +98,36 @@ footer{border-top:1px solid var(--line);padding:28px 6vw;color:var(--dim);font-s
   nav{gap:14px;font-size:11px;letter-spacing:.1em}
   .block{padding-top:90px}
 }
+/* phones: calm the background and raise text contrast */
+@media(max-width:700px){
+  :root{--dim:#d9d4ca;--line:rgba(243,238,228,.22)}
+  body{font-weight:500}
+  #sky{opacity:.3}
+  .grain,#glow{display:none}
+  header{background:#07070a;backdrop-filter:none}
+  .card,form{background:#15151b;backdrop-filter:none}
+  .card p,.line p{font-size:16px}
+  .eyebrow{letter-spacing:.2em}
+  input,textarea{background:#08080b}
+  /* solid gold: phone dark modes turn gradient lettering dark brown */
+  h1 em,h2 em{background:none;color:#f0d595;animation:none}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
 }
+/* game modes */
+.modes,.pad{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.pad{margin:10px 0 0}
+.modes button,.pad button{flex:1;padding:11px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);font:700 14px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.modes button[aria-pressed=true]{background:#f0d595;border-color:transparent;color:#14100a}
+.save{display:flex;gap:8px;margin:4px 0 10px}
+.save input{flex:1;min-width:0;padding:11px 16px;border-radius:99px;border:1px solid var(--line);background:#101015;color:var(--ink);font:500 16px system-ui,sans-serif}
+.save button{padding:11px 20px;border:0;border-radius:99px;background:#f0d595;color:#14100a;font:700 14px system-ui,sans-serif;cursor:pointer}
+.lbh{margin:22px 0 8px;font:700 12px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#f0d595}
+.lb{list-style:decimal inside;border:1px solid var(--line);border-radius:16px;background:#101015;text-align:left;padding:4px 16px}
+.lb li{padding:8px 0;color:var(--dim);font-size:14px}
+.lb li+li{border-top:1px solid var(--line)}
+.lb span{color:var(--ink)}
+.lb b{float:right;color:#f0d595}
